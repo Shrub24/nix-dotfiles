@@ -11,10 +11,10 @@ vm-desktop:
     end | env -u DISPLAY SDL_VIDEODRIVER=wayland QEMU_OPTS="-display sdl,gl=on" ./result/bin/nixos-test-driver
 
 update-packages:
-    nix run .#update-packages
+    nix run .#update-all
 
 update-package pkg:
-    nix run .#update-packages -- {{pkg}}
+    nix run .#update-all -- {{pkg}}
 
 # Point the nix-fleet input at a local checkout (default ../nix-fleet) so a
 # dotfiles change can be tested against a coordinated nix-fleet change.

@@ -17,17 +17,6 @@
       ],
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker"
-    },
-    {
-      "customType": "regex",
-      "description": "Update the hermes-agent release pin in modules/agents/hermes.nix",
-      "managerFilePatterns": ["/modules/agents/hermes\\.nix$/"],
-      "matchStrings": [
-        "github:NousResearch/hermes-agent/(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)"
-      ],
-      "depNameTemplate": "NousResearch/hermes-agent",
-      "datasourceTemplate": "github-releases",
-      "versioningTemplate": "semver-coerced"
     }
   ],
   "packageRules": [
