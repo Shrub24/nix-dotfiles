@@ -28,7 +28,6 @@ _: {
         eslint
         shellcheck
         markdownlint-cli2
-        hadolint
         typos-lsp
 
         # Formatters ------------------------------------------------------
