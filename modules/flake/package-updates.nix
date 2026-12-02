@@ -1,6 +1,9 @@
 { inputs, ... }:
 {
-  imports = [ inputs.nix-fleet.flakeModules.packageUpdates ];
+  ci.updates.packages = {
+    pi-plugins = { };
+    xberg-cli = { };
+  };
 
   perSystem =
     { pkgs, system, ... }:
@@ -8,12 +11,6 @@
       repoPkgs = pkgs.extend (import ../../pkgs { inherit inputs system; });
     in
     {
-      packageUpdates.packages = [
-        # Pi-Bolt's release pin lives in the flake that builds it, so its
-        # version is bumped as an input rather than here.
-        "pi-plugins"
-        "xberg-cli"
-      ];
       packages = {
         inherit (repoPkgs) pi-plugins xberg-cli;
         # Regenerate the plugin lock from the pins already in the tree: the step to
