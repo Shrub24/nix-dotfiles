@@ -7,20 +7,19 @@
     "": {
       "name": "pi-bolt-plugins",
       "version": "0.0.0",
-      "workspaces": ["pbplugins/*"]
+      "workspaces": [
+        "pbplugins/*"
+      ]
     },
     "node_modules/@aliou/pi-neuralwatt": {
       "resolved": "pbplugins/neuralwatt",
       "link": true
     },
     "node_modules/@aliou/pi-utils-settings": {
-      "version": "0.24.1",
-      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-settings/-/pi-utils-settings-0.24.1.tgz",
-      "integrity": "sha512-yu2H0gWVO7W+Tt4my+bWr9MMPm0vRzf8Dcuegd4cqJY01nxNo63QXLD9HMfi0evk7FTBSL86jW9HTT3yJV2uWQ==",
+      "version": "0.24.2",
+      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-settings/-/pi-utils-settings-0.24.2.tgz",
+      "integrity": "sha512-NycXM1Z3Ms9HKnnxniHkSuDPENIWLVXnbxFXiZJjCD7A8XsESWyg9SWHL7UHi+5ARCC7K/HfSJPEWsHHXN5RPw==",
       "license": "MIT",
-      "dependencies": {
-        "@aliou/pi-utils-ui": "^0.5.0"
-      },
       "bin": {
         "pi-settings-schema": "bin/pi-settings-schema.mjs"
       },
@@ -38,18 +37,14 @@
       }
     },
     "node_modules/@aliou/pi-utils-ui": {
-      "version": "0.5.2",
-      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-ui/-/pi-utils-ui-0.5.2.tgz",
-      "integrity": "sha512-sm+xBU6bNk8iobBRw7ndGfnOwHRBWD5SgS+YzIJ+cYh5W7BXQNedYS8VKzSYoP+XrwOb/hHfS6BAfw2hweqAGg==",
+      "version": "0.6.1",
+      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-ui/-/pi-utils-ui-0.6.1.tgz",
+      "integrity": "sha512-g0RHD168ZsrOGiakpogrxtX7PAsQE55Tp2aXEKQ0ev5+wfOYZcr3rgWiQzhi9B4Xbc9FeGLH2XAykNRuR5FbuA==",
       "license": "MIT",
       "peerDependencies": {
-        "@earendil-works/pi-coding-agent": ">=0.74.0 <2",
-        "@earendil-works/pi-tui": ">=0.74.0 <2"
+        "@earendil-works/pi-tui": ">=1.5.0 <2"
       },
       "peerDependenciesMeta": {
-        "@earendil-works/pi-coding-agent": {
-          "optional": true
-        },
         "@earendil-works/pi-tui": {
           "optional": true
         }
@@ -105,9 +100,9 @@
       "link": true
     },
     "node_modules/@juicesharp/rpiv-config": {
-      "version": "2.15.0",
-      "resolved": "https://registry.npmjs.org/@juicesharp/rpiv-config/-/rpiv-config-2.15.0.tgz",
-      "integrity": "sha512-S2BAGX4dJjQ2AyNYOEjC6ha04p9f6CdEfmtxpdxzSKrfDMwqIvOjjO9HiHc1IPY7jDY1q2Q8cGCtpIZWV6Y8NQ==",
+      "version": "2.16.0",
+      "resolved": "https://registry.npmjs.org/@juicesharp/rpiv-config/-/rpiv-config-2.16.0.tgz",
+      "integrity": "sha512-T4nN/hlBYhPABUZubxDUj6nW0i+aRBjagHy3GmqJcEzHVpnLMR32V7EDDAwV7d98nmOkcuSdQi7RZPtMwt6VpA==",
       "license": "MIT",
       "peerDependencies": {
         "typebox": "*"
@@ -122,12 +117,12 @@
       "link": true
     },
     "node_modules/@narumitw/pi-tui-kit": {
-      "version": "0.70.0",
-      "resolved": "https://registry.npmjs.org/@narumitw/pi-tui-kit/-/pi-tui-kit-0.70.0.tgz",
-      "integrity": "sha512-57spb4lO7mxmz0tCzn0M+EoCqMYnZUKQ3hiw7Y19xAHq88+BVZO831sE1TuyZ8ALuFcPs4lwIV4YUphpf1Farw==",
+      "version": "0.75.1",
+      "resolved": "https://registry.npmjs.org/@narumitw/pi-tui-kit/-/pi-tui-kit-0.75.1.tgz",
+      "integrity": "sha512-FFf8dfPf+KrKHbcoSR3fxf4KMgAPs+eMqqnRHqrHp/uNF56Wg4MOHq3Mtzacok+aZX6Ov0qY5RJC+P4VG6p3LQ==",
       "license": "MIT",
       "dependencies": {
-        "diff": "9.0.0",
+        "diff": "^9.0.0",
         "grok-mermaid": "0.2.3",
         "highlight.js": "11.12.0"
       },
@@ -693,9 +688,9 @@
       "license": "BSD-3-Clause"
     },
     "node_modules/@types/node": {
-      "version": "26.6.6",
-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.6.tgz",
-      "integrity": "sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==",
+      "version": "26.6.11",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
+      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
       "license": "MIT",
       "dependencies": {
         "undici-types": "~8.9.0"
@@ -817,6 +812,12 @@
         "node": ">=8"
       }
     },
+    "node_modules/jsonc-parser": {
+      "version": "3.3.1",
+      "resolved": "https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.3.1.tgz",
+      "integrity": "sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==",
+      "license": "MIT"
+    },
     "node_modules/lodash.camelcase": {
       "version": "4.3.0",
       "resolved": "https://registry.npmjs.org/lodash.camelcase/-/lodash.camelcase-4.3.0.tgz",
@@ -858,9 +859,9 @@
       "link": true
     },
     "node_modules/pi-radar": {
-      "version": "0.15.0",
-      "resolved": "https://registry.npmjs.org/pi-radar/-/pi-radar-0.15.0.tgz",
-      "integrity": "sha512-81PB4aKYts00C3vDrHtofPGTdbOr7dx+IukpnW2+lLkMC5IwQSocAwqlppGrKc0kINDnssgSHjUTU6+WOUndcQ==",
+      "version": "0.17.0",
+      "resolved": "https://registry.npmjs.org/pi-radar/-/pi-radar-0.17.0.tgz",
+      "integrity": "sha512-UBHazZ7emLCfzcIV/D3KlI3Jp4wV7mCzB+xjDGkNWChl+5JsReF/AA/m6dDN5fHB6G82C1LeoQvo5zEOjYQY6g==",
       "license": "Apache-2.0",
       "engines": {
         "node": ">=22.19.0"
@@ -1023,24 +1024,24 @@
     },
     "pbplugins/ask-user-question": {
       "name": "@juicesharp/rpiv-ask-user-question",
-      "version": "2.15.0",
+      "version": "2.16.0",
       "dependencies": {
-        "@juicesharp/rpiv-config": "^2.15.0"
+        "@juicesharp/rpiv-config": "^2.16.0"
       }
     },
     "pbplugins/herdsman": {
       "name": "pi-herdsman",
       "version": "0.18.0",
       "dependencies": {
-        "pi-radar": "0.15.0"
+        "pi-radar": "0.17.0"
       }
     },
     "pbplugins/neuralwatt": {
       "name": "@aliou/pi-neuralwatt",
-      "version": "0.19.1",
+      "version": "0.22.0",
       "dependencies": {
         "@aliou/pi-utils-settings": "^0.24.0",
-        "@aliou/pi-utils-ui": "^0.5.0"
+        "@aliou/pi-utils-ui": "^0.6.0"
       }
     },
     "pbplugins/otel": {
@@ -1067,8 +1068,9 @@
     },
     "pbplugins/permission-system": {
       "name": "@gotgenes/pi-permission-system",
-      "version": "42.0.0",
+      "version": "46.1.1",
       "dependencies": {
+        "jsonc-parser": "^3.3.1",
         "tree-sitter-bash": "^0.25.1",
         "web-tree-sitter": "^0.26.9",
         "zod": "^4.6.7"
@@ -1076,16 +1078,16 @@
     },
     "pbplugins/todo": {
       "name": "@juicesharp/rpiv-todo",
-      "version": "2.15.0",
+      "version": "2.16.0",
       "dependencies": {
-        "@juicesharp/rpiv-config": "^2.15.0"
+        "@juicesharp/rpiv-config": "^2.16.0"
       }
     },
     "pbplugins/tool": {
       "name": "@narumitw/pi-tool",
-      "version": "0.4.3",
+      "version": "0.4.8",
       "dependencies": {
-        "@narumitw/pi-tui-kit": "^0.70.0"
+        "@narumitw/pi-tui-kit": "^0.75.0"
       }
     },
     "pbplugins/tool-renderer": {
