@@ -84,29 +84,29 @@ let
       };
       recap = {
         tarball = npmTarball "@zhcsyncer/pi-recap" {
-          version = "0.4.3";
-          hash = "sha512-W3svqRw42ip4mHPt/NESGjS4zwAHmdxlcBj2EBnTxB8qWfTIGeMQnd8+sT+aRXMVPNZAxCArRuN96MQnQLo+Fw==";
+          version = "0.4.4";
+          hash = "sha512-Iu8QW3IQc3KKwBSXZuAOwsTgn/2JANm+HC5T9XH8tmJsa/a6VZJDHY418RpADHqAIWZ8UtcU4UzixDNxno0GoQ==";
         };
         entry = "extensions/recap.ts";
       };
       rewind = {
         tarball = npmTarball "pi-rewind-hook" {
-          version = "1.8.8";
-          hash = "sha512-vicXPos9+qcEZsFGrS6amTLQYZWSdw5clCRIbUm5IOVLG1U2wf7uVuurT8tgmQAi4fnk3faztB9VYcS6SqlMgg==";
+          version = "1.8.9";
+          hash = "sha512-JXCLDwMaVJIXlqCkchO6KobEwOgAZTuiayEl2SqCKome6z8BZqhn75272YDwVdxALFM1xf+3SxGbs/vgx8UohA==";
         };
         entry = "index.ts";
       };
       cache-optimizer = {
         tarball = npmTarball "pi-cache-optimizer" {
-          version = "2.10.5";
-          hash = "sha512-vSaKlCnRMNkAq6q1dY6s9UEy+A6PSRKTCGokm9bUC+/M0MOnP8le3OcbJ3UYgJym1e6GnZfH7f+/caeCsL/dbA==";
+          version = "2.10.11";
+          hash = "sha512-adLp3ZN5oG+58UwHLtjlOBihV65Oy3OuO0R5D4oAPbDzH9Nwcu0qu3jAx4p2GitJ4adC09iI6ithsOJavVRxVw==";
         };
         entry = "index.ts";
       };
       context-view = {
         tarball = npmTarball "pi-context-view" {
-          version = "0.8.4";
-          hash = "sha512-ss1WICGiQGTJszw8cqVsW/+cjtTUvM9EkiPUNCuAa3KwcYOscjpZi+RIU5gcdyFhe5KR46SRsy8X5Kq6nal4cg==";
+          version = "0.9.0";
+          hash = "sha512-a6Q9H3xuo1vQ3vXtisecm0vfWW4dJMze/aM6GV0029O2NVPDKUoLtaP+PCdfCTeACaPArAie1OYGOeMt0V6XjQ==";
         };
         entry = "src/index.ts";
       };
@@ -116,8 +116,8 @@ let
       };
       anthropic-auth = {
         tarball = npmTarball "@gotgenes/pi-anthropic-auth" {
-          version = "3.4.4";
-          hash = "sha512-oWCkPFSa7AkvSju3OrlYu0GTo8Jdqz2OvszJtHj0hzXLw8tErtmPPMYPqK2it3zaXu+Wl2oH8nfpeIUVsqW2Vw==";
+          version = "3.7.0";
+          hash = "sha512-NlBf1YXkMfHVhtEYozBs5EJM8RbWF7CyDh3hy06xwu7/XXVfX+lTnDPWBuWJM2wA37l9UXF/Qtimq5a0o7RqzQ==";
         };
         entry = "src/index.ts";
         # Pi-Bolt's own preamble must be shaped too; detection misses it otherwise,
@@ -155,8 +155,8 @@ let
       };
       tool = {
         tarball = npmTarball "@narumitw/pi-tool" {
-          version = "0.4.3";
-          hash = "sha512-pdX3ELV3Wv76KuRc6pzaPa6Wm3CgMKrvUVej8MXx2YClGqSg3tHk/RG3y/tEr1lCSUCp5RU6Tetsu4vjf5Zc2A==";
+          version = "0.4.8";
+          hash = "sha512-NPaeNVYYn+tX9H810luYwA/qTVvSoYClPvgroHGlrG3FqZv/ns8d9BhjJjiY85oEVX9pZd9L7u2+8Ynjc5IKvA==";
         };
         entry = "dist/index.ts";
       };
@@ -178,8 +178,8 @@ let
       };
       ask-user-question = {
         tarball = npmTarball "@juicesharp/rpiv-ask-user-question" {
-          version = "2.15.0";
-          hash = "sha512-Gm6de5IZF52BaSeh9dnDqJBn821Z5XfJkCmhkCmqTzvNv3SCpSv1mA4Gj5VBcfrSe+xTtWSVQzJwIqJFQHH3Lg==";
+          version = "2.16.0";
+          hash = "sha512-xUXndMiLYYIIvQX9DWL357796Ub7Ji/3d1NTNtZ/kH1tUvGingJvWoBSxS2FaUgAOLPU0QK/zG4tvuBEQ3lQ8w==";
         };
         entry = "index.ts";
         # Locale files are source-relative; keep the built-in English fallback.
@@ -191,8 +191,8 @@ let
       };
       todo = {
         tarball = npmTarball "@juicesharp/rpiv-todo" {
-          version = "2.15.0";
-          hash = "sha512-8WfYssdgQgSWzFNsRzdw5Z6ZJIjO2ecM/YqEzYpR/ore+Hh5aNmafGVy94uFbIofAv2wGGitx5e3J/ucRrViXQ==";
+          version = "2.16.0";
+          hash = "sha512-grswKNfdkIWOhKTeMen3jW3vzVmgV7bTBjyoi3EhnTXASG40+t04RbPb68ww+oqkqbjiTnxHZGvGwwaCzUZ1Fw==";
         };
         entry = "index.ts";
         # The English fallback replaces the optional i18n peer. The hygiene hooks prune
@@ -216,8 +216,8 @@ let
       };
       permission-system = {
         tarball = npmTarball "@gotgenes/pi-permission-system" {
-          version = "42.0.0";
-          hash = "sha512-imhOymTbnj1iqnJDujqtnp79Su63PyQ+SAP0UqooC2E9yL9HzP/ISYTYkthvhq2aNbwTPBZZSjqI3jBdvmZ7ZQ==";
+          version = "46.1.1";
+          hash = "sha512-BzS7jFHKweO32FMXbXBI4OPVaK3CsiaECorxVViijIQstXtx8rHhzN2jrmxdpt7xMBi6UJhacBepDZrggjxqDQ==";
         };
         entry = "src/index.ts";
         # jev imports it by name; the link needs this.
@@ -256,8 +256,8 @@ let
       };
       neuralwatt = {
         tarball = npmTarball "@aliou/pi-neuralwatt" {
-          version = "0.19.1";
-          hash = "sha512-YpBLw3GC2xRxOvVns9KlLw8F6AAHkcZGEJmaJ0l6juB84STMH6x1LMGbWOcKOiyRzh4eWXa8nKZScz7UwbLYjg==";
+          version = "0.22.0";
+          hash = "sha512-YS67UHCqoKAuHKWnslVQxlERpGcm+zo7fZGIrNpUy+sttzZDCNfoyB/u+FHv2ZD8g6OgZSfOzKiH5YKny7tQnQ==";
         };
         entry = "extensions/compiled.ts";
         # The package ships three entries - provider, quota command, quota warnings -
