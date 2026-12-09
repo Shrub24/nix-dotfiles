@@ -180,6 +180,31 @@ in
         id = "deepseek/deepseek-v4.1-flash";
         thinkingLevel = "medium";
       };
+      # The free variants; OpenCode Go carries no other.
+      emberCandidates = [
+        {
+          provider = "opencode-go";
+          id = "muse-ember-1.1-free";
+          thinkingLevel = "medium";
+        }
+        {
+          provider = "commandcode";
+          id = "meta/muse-ember-1.1:free";
+          thinkingLevel = "medium";
+        }
+      ];
+      savantCandidates = [
+        {
+          provider = "opencode-go";
+          id = "subq-savant-1.4-free";
+          thinkingLevel = "medium";
+        }
+        {
+          provider = "commandcode";
+          id = "subquadratic/subq-savant-1.4:free";
+          thinkingLevel = "medium";
+        }
+      ];
 
       webSearchKeyConfig = lib.mapAttrs (_field: secret: "!cat ${sopsSecrets.${secret}.path}") (
         lib.filterAttrs (_field: secret: sopsSecrets ? ${secret}) {
@@ -222,14 +247,14 @@ in
       workhorseModels = [
         "route/coder"
         "route/cheap"
-        "openai-codex/gpt-6-luna"
+        # "openai-codex/gpt-6-luna" # Codex subscription lapsed.
         "omniroute/coder-high"
         "omniroute/budget"
         "omniroute/smart-budget"
       ];
 
       smartModels = [
-        "openai-codex/gpt-6.2-sol"
+        # "openai-codex/gpt-6.2-sol" # Codex subscription lapsed.
         "route/smart"
       ];
       # Rendered whole and read-only to the extension. Model lists only restrict;
@@ -245,7 +270,7 @@ in
         modelScopes = {
           allow = workhorseModels ++ [
             "omniroute/explorer"
-            "openai-codex/gpt-6.2-sol"
+            # "openai-codex/gpt-6.2-sol" # Codex subscription lapsed.
           ];
           agents = {
             worker.allow = workhorseModels;
@@ -388,9 +413,10 @@ in
             "route/free"
             "anthropic/claude-opus-5-5"
             "anthropic/claude-sonnet-5-5"
-            "openai-codex/gpt-6-luna"
-            "openai-codex/gpt-6.2-sol"
-            "openai-codex/gpt-6.2-astra"
+            # Codex subscription lapsed.
+            # "openai-codex/gpt-6-luna"
+            # "openai-codex/gpt-6.2-sol"
+            # "openai-codex/gpt-6.2-astra"
           ];
 
           compaction.enabled = false;
@@ -499,6 +525,8 @@ in
                   provider = "openai-codex";
                   id = "gpt-6-luna";
                   thinkingLevel = "high";
+                  # Codex subscription lapsed.
+                  disabled = true;
                 }
               ];
               smart.candidates = [
@@ -506,6 +534,8 @@ in
                   provider = "openai-codex";
                   id = "gpt-6.2-sol";
                   thinkingLevel = "medium";
+                  # Codex subscription lapsed.
+                  disabled = true;
                 }
                 {
                   provider = "anthropic";
@@ -528,12 +558,17 @@ in
                   provider = "openai-codex";
                   id = "gpt-6.2-astra";
                   thinkingLevel = "high";
+                  # Codex subscription lapsed.
+                  disabled = true;
                 }
               ];
-              explorer.candidates = [
-                opencodeDeepseekCandidate
-                commandcodeDeepseekCandidate
-              ];
+              explorer.candidates =
+                emberCandidates
+                ++ savantCandidates
+                ++ [
+                  opencodeDeepseekCandidate
+                  commandcodeDeepseekCandidate
+                ];
               cheap.candidates = [
                 haikuCandidate
                 {
@@ -541,8 +576,10 @@ in
                   id = "mimo-v2.6-flash";
                   thinkingLevel = "medium";
                 }
-                opencodeDeepseekCandidate
-              ];
+              ]
+              ++ emberCandidates
+              ++ savantCandidates
+              ++ [ opencodeDeepseekCandidate ];
               free.candidates = [
                 {
                   provider = "freeflow";

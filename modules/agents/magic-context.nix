@@ -27,7 +27,7 @@ _: {
                 model = "neuralwatt/deepseek-v4.1-flash";
                 fallback_models = [
                   "anthropic/claude-haiku-5-5"
-                  "openai-codex/gpt-6-luna"
+                  # "openai-codex/gpt-6-luna" # Codex subscription lapsed.
                 ];
                 thinking_level = "low";
               };
@@ -45,7 +45,7 @@ _: {
                 model = "neuralwatt/deepseek-v4.1-flash-flex";
                 fallback_models = [
                   "anthropic/claude-haiku-5-5"
-                  "openai-codex/gpt-6-luna"
+                  # "openai-codex/gpt-6-luna" # Codex subscription lapsed.
                 ];
                 thinking_level = "low";
               };
