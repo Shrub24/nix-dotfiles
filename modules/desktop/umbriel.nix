@@ -170,7 +170,7 @@
                 inherit mode position scale;
               }
               // extra;
-            edp = out "0x00000005" "2560x1600@240Hz";
+            edp = out "0x00000005" "2560x1600@240.002Hz";
             # A display joining an arrangement takes whatever wallpaper the other
             # outputs already show, because Noctalia applies a wallpaper to every
             # connected output. Re-applying the current one rather than advancing
@@ -229,7 +229,7 @@
                 ]
               ))
               (profile "2x-desk" deskPair)
-              (profile "undocked" [ (edp "0,0" 1.3 { adaptive_sync = true; }) ])
+              (profile "undocked" [ (edp "0,0" 1.5 { adaptive_sync = true; }) ])
             ];
           };
       };
