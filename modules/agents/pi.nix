@@ -539,7 +539,7 @@ in
                 }
                 {
                   provider = "anthropic";
-                  id = "claude-sonnet-5-5";
+                  id = "claude-opus-5-5";
                   thinkingLevel = "medium";
                 }
                 {
