@@ -60,7 +60,7 @@ _: {
 
         # Monitoring
         glances
-        nvtopPackages.nvidia
+        nvtop
         beszel
 
         # Network / web
