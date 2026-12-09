@@ -165,7 +165,7 @@
             out =
               serial: mode: position: scale: extra:
               {
-                search = "[s=]${serial}";
+                search = "s=${serial}";
                 enable = true;
                 inherit mode position scale;
               }
