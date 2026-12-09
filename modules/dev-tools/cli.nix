@@ -68,8 +68,7 @@ _: {
         whois
         wget
         ttyd
-        # bws: disabled until nixpkgs' build works again. Re-enabling means
-        # re-adding it to both hosts' unfree allowlists too.
+        bws
         # Archive / conversion
         unzip
         unrar

@@ -32,7 +32,12 @@ let
   overlay = import ../../pkgs { inherit inputs system; };
   insecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
   unfreePredicate =
-    pkg: builtins.elem (lib.getName pkg) [ "unrar" ] || lib.hasPrefix "firefox-esr-" (lib.getName pkg);
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "unrar"
+      "bws"
+    ]
+    || lib.hasPrefix "firefox-esr-" (lib.getName pkg);
   pkgsUnfree = import inputs.nixpkgs {
     inherit system;
     overlays = [ overlay ];
