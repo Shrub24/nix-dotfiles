@@ -286,7 +286,7 @@ package with its npm dependencies remains available to stock Pi. Journal shippin
 LLM traffic goes to the OmniRoute gateway on the builder host, an endpoint the
 fleet service inventory carries (`lib.serviceEndpoints`).
 Service ports and display metadata are owned by `lib/web-services.nix`
-(grist 8484, qmd 8181, mcp-nixos 8000, web-catalog 8123, pi-dashboard 8100);
+(grist 8484, qmd 8181, mcp-nixos 8000, web-catalog 8123);
 canonical contract: [web-service-catalog](openspec/specs/web-service-catalog/spec.md).
 Grist binds loopback only (`127.0.0.1:8484`) and is not reverse-proxied;
 its bundled SQLite state persists at `~/.local/share/grist`.

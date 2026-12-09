@@ -85,7 +85,7 @@
 - [pi-bolt-memory.md](pi-bolt-memory.md) — why every session samples its own memory, what the profiler costs, and what the one heap snapshot showed
 - [pi-bolt-release-pins.md](pi-bolt-release-pins.md) — why a Pi-Bolt tag's runtime is a separate release asset keyed to the engine stamp, and how the flake that owns the pin verifies it
 - [pi-config-ownership.md](pi-config-ownership.md) — why a file Pi or an extension rewrites is never a store link, and why herdsman's config is rendered
-- [pi-dashboard.md](pi-dashboard.md) — why the dashboard runs as a service, attaches locally, and is exposed only on Legion's tailnet interface
+- [pi-dashboard.md](pi-dashboard.md) — the removed Pi dashboard aspect: why it ran as a service and stayed on the tailnet (superseded)
 - [pi-herdsman.md](pi-herdsman.md) — the incident where herdsman re-read session transcripts on a refresh pass, and what the fix leaves behind
 - [pi-otel.md](pi-otel.md) — why Pi uses the run-trace fork with a lock-derived runtime closure and leaves backend fanout and credentials at the fleet gateway
 - [pi-plugin-dependencies.md](pi-plugin-dependencies.md) — the incident where a hand-pinned library drifted from the plugin's own range, and what it cost

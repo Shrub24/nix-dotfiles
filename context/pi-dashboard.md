@@ -7,11 +7,12 @@ Disabled on legion: the extension row and the `piDashboard` service are off, and
 **Id:** 35394368-e616-4da9-8fcf-bfe2de33af25
 **Type:** workaround
 **Type:** constraint
-**Status:** needs-review
+**Status:** superseded
+**Superseded by:** none — the `pi-dashboard` aspect was removed; no host had selected it since 2026-10-17
 **Evidence:** confirmed
 **Source:** inspection of `@blackbelt-technology/pi-agent-dashboard` 0.9.0 and probes run against the installed copy
 **Verification:** corroborated — the seeded standalone server answered `/api/health` with `{"ok":true}` on `127.0.0.1:8100` under node 22, and the failure it replaces reproduces on demand under the Bun-hosted launcher
-**Revisit when:** upstream resolves the interpreter and the loader separately from the host process, or Pi-Bolt stops being a Bun-compiled payload
+**Revisit when:** superseded — the aspect is gone; a dashboard brought back starts from upstream's current release, whose bridge resolves its own Node and loader (0.12.1).
 
 Installing the dashboard extension made a session print `Dashboard server failed to
 start: Cannot find pi's TypeScript loader (jiti)`. Three upstream assumptions, each
@@ -60,11 +61,12 @@ its own server.
 
 **Id:** c2499d2a-3c31-4c88-9fc2-44033c00d9ad
 **Type:** decision
-**Status:** active
+**Status:** superseded
+**Superseded by:** none — the `pi-dashboard` aspect was removed; no host had selected it since 2026-10-17
 **Evidence:** confirmed
 **Source:** dashboard 0.9.0 network guard; Tailscale Serve documentation; host firewall policy
 **Verification:** corroborated — dashboard source rejects relayed loopback, and the declarations bind and allow the service only through Legion's tailnet firewall; Nix evaluation remains pending
-**Revisit when:** the dashboard supports Tailscale identity headers or the tailnet access policy changes
+**Revisit when:** superseded — the aspect is gone.
 
 The dashboard binds to `0.0.0.0:8100`, but Legion allows that port only on
 `tailscale0`. Its `trustedNetworks` contains the Tailscale IPv4 range
