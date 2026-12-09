@@ -32,7 +32,7 @@
 
 - [ci-fleet-build.md](ci-fleet-build.md) — why the retired Actions pipeline targeted a non-VM aggregate pinned to a commit and kept no second builder; superseded by the federated nixbot CI
 
-- [hermes-agent-pin.md](hermes-agent-pin.md) — why hermes-agent is pinned to an unmerged upstream PR head, and when to return it to the default branch
+- [hermes-agent-pin.md](hermes-agent-pin.md) — how the hermes-agent release tag moves, and the pins it replaced
 
 ## D
 

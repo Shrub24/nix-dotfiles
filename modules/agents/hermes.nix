@@ -24,7 +24,6 @@ in
   # the version it runs against is the stricter arrangement.
   flake-file.inputs.hermes-agent = {
     url = "github:NousResearch/hermes-agent/v0.22.4";
-    update.versionRegex = "v(0\\.[0-9]+\\.[0-9]+)";
     inputs.home-manager.follows = "home-manager";
     inputs.flake-parts.follows = "flake-parts";
   };
