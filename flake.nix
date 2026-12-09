@@ -101,7 +101,7 @@
     nixpkgs-fork.url = "github:Shrub24/nixpkgs/8ec593ac99f7c500942d218389fa665a8fae6a46";
     nixpkgs-fork-codexbar.url = "github:Shrub24/nixpkgs/3908c4a4f26a2a4c373f42b77abec3cc6e92e1f4";
     noctalia = {
-      url = "github:noctalia-dev/noctalia/v5.4.1";
+      url = "github:noctalia-dev/noctalia/a5444b9a2c2bc7c1aed5c59298a268e45de14055";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     pi-bolt-nix = {
@@ -133,7 +133,7 @@
       inputs.xdg-desktop-portal-umbriel.follows = "xdg-desktop-portal-umbriel";
     };
     vicinae = {
-      url = "github:vicinaehq/vicinae/v0.29.2";
+      url = "github:vicinaehq/vicinae/23fec1e1da14c422fba01db5c286589b6e946d06";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vicinae-extensions = {

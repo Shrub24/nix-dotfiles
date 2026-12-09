@@ -322,13 +322,14 @@ merge pins), `packages.<system>.cache-root` (nix-fleet's linkFarm over the
 published packages), the retention effects — `cache-retain` on a `main` push,
 `cache-release` per pushed tag, three earlier generations behind the rolling
 pin — and the scheduled `package-updates` effect (Mon/Thu 07:43 UTC, after
-nix-fleet's own run, auto-merged once the required checks pass). The instance
+nix-fleet's own run, proposed for the operator to merge). The instance
 comes from nix-fleet's canonical inventory; this repository binds nothing. The
 VM boot gates are manual tools under `legacyPackages.<system>.vm-tests` (see the
 justfile): a merge builds and pins the checks closure, so they stay out of
-`checks` and `packages`. Renovate keeps only its two custom regex managers (OCI
-image refs, the hermes-agent pin); the update effect owns `flake.lock` and the
-package pins. The superseded Actions pipeline's decisions are in
+`checks` and `packages`. The update effect owns `flake.lock`, every release-tag
+input's tag (Vicinae and Noctalia are pinned by rev to the release their nixpkgs
+package builds, so it leaves them in place) and the package pins; Renovate
+keeps only the OCI image refs. The superseded Actions pipeline's decisions are in
 `context/ci-fleet-build.md`.
 
 Lefthook runs fast formatting and lint checks at pre-commit and the canonical

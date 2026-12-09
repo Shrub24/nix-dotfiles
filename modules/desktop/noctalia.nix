@@ -5,7 +5,9 @@
 {
   flake-file.inputs = {
     noctalia = {
-      url = "github:noctalia-dev/noctalia/v5.4.1";
+      # v5.6.0, the release pkgs.noctalia builds: a rev pin is what the scheduled
+      # update leaves in place.
+      url = "github:noctalia-dev/noctalia/a5444b9a2c2bc7c1aed5c59298a268e45de14055";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

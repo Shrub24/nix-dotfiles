@@ -1,6 +1,8 @@
 { inputs, ... }: {
   flake-file.inputs.vicinae = {
-    url = "github:vicinaehq/vicinae/v0.29.2";
+    # v0.30.1, the release pkgs.vicinae builds: a rev pin is what the scheduled
+    # update leaves in place.
+    url = "github:vicinaehq/vicinae/23fec1e1da14c422fba01db5c286589b6e946d06";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
