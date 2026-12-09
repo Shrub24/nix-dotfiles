@@ -7,7 +7,7 @@ Disabled on legion: the extension row and the `piDashboard` service are off, and
 **Id:** 35394368-e616-4da9-8fcf-bfe2de33af25
 **Type:** workaround
 **Type:** constraint
-**Status:** active
+**Status:** needs-review
 **Evidence:** confirmed
 **Source:** inspection of `@blackbelt-technology/pi-agent-dashboard` 0.9.0 and probes run against the installed copy
 **Verification:** corroborated — the seeded standalone server answered `/api/health` with `{"ok":true}` on `127.0.0.1:8100` under node 22, and the failure it replaces reproduces on demand under the Bun-hosted launcher

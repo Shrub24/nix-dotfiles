@@ -82,9 +82,10 @@ extension outside the compiled launch path the user requested.
 **Type:** workaround
 **Status:** active
 **Evidence:** confirmed
+**Verification:** corroborated — the recipe now sets `500000`, and the payload built from the current plugin set and Pi-Bolt 1.4.0 runs under it (operator, live, 2026-12-09); the largest module was not re-measured
 **Revisit when:** the plugin set or pinned source changes
 
 The compiler rejected the previous `400000` ceiling and reported `410146`
 bytes for the largest module after adding the OTel dependencies. The recipe
-uses that measured limit; it is not the extension's total bytecode size.
+used that measured limit, since raised to `500000`; it is not the extension's total bytecode size.
 Leaving the old ceiling would prevent either binary from building.

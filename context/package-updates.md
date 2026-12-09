@@ -4,14 +4,14 @@
 
 **Id:** 25f7be20-c2fc-4aeb-a4f4-752506978f72
 **Type:** decision
-**Status:** needs-review
+**Status:** active
 **Evidence:** confirmed
 **Source:** approved `adopt-fleet-package-updates` design and package update implementation
-**Verification:** contradicted — the `pi-bolt-nix` flake now owns the Pi-Bolt release, its runtime and the pin, and `pkgs/pi-bolt` carries no `src`/`npmDepsHash`/updater, so the tree registers two owners (Pi plugins, xberg-cli), not four
+**Verification:** corroborated — the scheduled run of 2026-12-07 moved both owners' pins through `ci.updates.packages`
 **Revisit when:** nix-update locator behavior or the fleet package-update contract changes
 
-The repository uses nix-fleet's package-update app with one registered owner per
-pin set: Pi plugins and xberg-cli. Derived outputs are not
+The repository registers one owner per pin set with nix-fleet's scheduled
+update (`ci.updates.packages`): Pi plugins and xberg-cli. Derived outputs are not
 separate owners. CodexBar is not an owner: it comes from the
 `nixpkgs-fork-codexbar` input, the derivation proposed upstream in
 NixOS/nixpkgs#581605, whose own update script owns its pins until it merges.

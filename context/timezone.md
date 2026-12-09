@@ -6,14 +6,15 @@
 **Type:** decision
 **Status:** active
 **Evidence:** confirmed
+**Verification:** corroborated — automatic timezone works on both hosts (operator, live, 2026-12-09)
 **Revisit when:** a host becomes fixed in place, or geoclue regains an IP location source
 
 `services.automatic-timezoned` is enabled in the shared foundation aspect and no host
 declares `time.timeZone`. Locale sits there too.
 
 **Reason:** both hosts are laptops that move, and host files stay thin. Its only usable
-location source is a Wi-Fi scan, because geoclue's IP source is disabled upstream and
-the nixpkgs module cannot enable it, so on ethernet alone the zone stays at the last
+location source is a Wi-Fi scan, because the nixpkgs module cannot enable geoclue's IP
+source (a separate `[ip]` source since geoclue 2.8.0), so on ethernet alone the zone stays at the last
 fix. That is also why a missing wlan interface looked like a timezone bug.
 
 **Rejected alternative:** a host-specific `time.timeZone` literal. It was briefly

@@ -4,18 +4,17 @@
 
 **Id:** 66813e08-8fc9-4662-911c-bad56f1ef723
 **Type:** decision
-**Status:** needs-review
-**Evidence:** inferred
-**Revisit when:** the silent sync is checked on a booted session, or noctalia-greeter
-changes how its apply helper validates the staging directory
+**Status:** active
+**Evidence:** confirmed
+**Verification:** corroborated — the sync runs without a prompt on a booted session (operator, live, 2026-12-09)
+**Revisit when:** noctalia-greeter changes how its apply helper validates the staging directory
 
 The greeter's appearance sync still runs `pkexec` on upstream's apply helper, which is
 the only way to run it as root. The prompt is removed by `passwordlessSyncUsers` on the
 nixpkgs greeter module, which renders the polkit rule for upstream's
 `org.noctalia.greeter.sync-appearance` action. No wrapper, sudoers entry or hand-written
 rule remains. The owner's goal was background sync without a polkit prompt; `pkexec`
-itself was acceptable. That the sync is now silent has not been observed yet, so the
-entry stays `needs-review` until it is.
+itself was acceptable.
 
 **Reason:** the Arch-era wrapper copied files into a root-owned `/run` directory, which
 greeter 1.6.0's helper rejects because it requires the staging directory to belong to

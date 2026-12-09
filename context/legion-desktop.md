@@ -4,9 +4,10 @@
 
 **Id:** fd45e7c3-dd23-4ca8-8988-b13936a2cd73
 **Type:** constraint
-**Status:** needs-review
-**Evidence:** inferred
-**Revisit when:** the phone-connect widget is seen listing the paired phone after a switch, or the plugin stops shelling out to `gdbus`
+**Status:** active
+**Evidence:** confirmed
+**Verification:** corroborated — the widget lists the paired phone after a switch (operator, live, 2026-12-09)
+**Revisit when:** the plugin stops shelling out to `gdbus`
 
 The Noctalia plugin `icefish/phone-connect` reads every KDE Connect device property by
 running `gdbus`, and it probes `kdeconnectd`, `kdeconnect-cli` and `gdbus` by name on the
@@ -16,8 +17,7 @@ daemon's PATH. `pkgs.glib.bin` is in the Noctalia aspect's `home.packages` for t
 the profile, so the running shell (checked on its own `/proc/<pid>/environ` PATH) could
 not resolve it. On Arch it was `/usr/bin/gdbus`, which is why the widget worked there. The
 symptom was a paired, reachable phone that the widget never listed. The shell's PATH
-resolves it again as of the 2026-10-09 boot (`/proc/2391/environ`); the widget itself is
-still unseen, which is why the entry stays `needs-review`.
+resolves it again as of the 2026-10-09 boot (`/proc/2391/environ`).
 
 **Not the cause:** the `S23 Ultra` alias, which was a separate stale setting, and the
 `kdeconnectd` warnings (pipewire, the host-portal app id, `CAP_NET_ADMIN`), which affect
