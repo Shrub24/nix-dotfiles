@@ -332,8 +332,6 @@ in
         # rename; see context/pi-config-ownership.md.
         extraEnv = {
           PI_FREEFLOW_DATA_DIR = piAgentDir;
-          # The input the patched anthropic-auth build reads its billing entrypoint from.
-          PI_ANTHROPIC_AUTH_ENTRYPOINT = "paseo";
         };
         inherit
           leadAgentDir
@@ -810,6 +808,11 @@ in
               }
               // webSearchKeyConfig
             );
+
+            # The billing header's claimed Claude Code entrypoint is deployment policy.
+            ".pi/agent/extensions/pi-anthropic-auth/config.json".source =
+              json.generate "pi-anthropic-auth.json"
+                { entrypoint = "paseo"; };
 
             ".pi/agent/extensions/pi-tool-repair.json".source = json.generate "pi-tool-repair.json" {
 

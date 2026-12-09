@@ -120,37 +120,13 @@ let
           hash = "sha512-NlBf1YXkMfHVhtEYozBs5EJM8RbWF7CyDh3hy06xwu7/XXVfX+lTnDPWBuWJM2wA37l9UXF/Qtimq5a0o7RqzQ==";
         };
         entry = "src/index.ts";
-        # Pi-Bolt's own preamble must be shaped too; detection misses it otherwise,
-        # and the claimed Claude Code entrypoint is deployment policy, not a pin.
+        # Pi-Bolt's own preamble must be shaped too; detection misses it otherwise.
         patch = ''
-          substituteInPlace plugins/anthropic-auth/src/billing-header.ts \
-            --replace-fail \
-              'export const CLAUDE_CODE_ENTRYPOINT = "sdk-cli";' \
-              'export const CLAUDE_CODE_ENTRYPOINT = process.env.PI_ANTHROPIC_AUTH_ENTRYPOINT?.trim() || "sdk-cli";'
-
           substituteInPlace plugins/anthropic-auth/src/constants.ts \
             --replace-fail \
-              '  "You are an expert coding assistant operating inside pi, a coding agent harness.";' \
-              '  "You are an expert coding assistant operating inside pi, a coding agent harness.";
-
-          export const PI_BOLT_DEFAULT_PROMPT_PREFIX =
-            "You are an expert coding assistant operating inside Pi-Bolt, a build of pi (a coding agent harness) compiled ahead of time.";
-
-          export const PI_DEFAULT_PROMPT_PREFIXES = [
-            PI_DEFAULT_PROMPT_PREFIX,
-            PI_BOLT_DEFAULT_PROMPT_PREFIX,
-          ] as const;'
-
-          substituteInPlace plugins/anthropic-auth/src/system-prompt-shaping.ts \
-            --replace-fail \
-              '  PI_DEFAULT_PROMPT_PREFIX,' \
-              '  PI_DEFAULT_PROMPT_PREFIXES,' \
-            --replace-fail \
-              'text.startsWith(PI_DEFAULT_PROMPT_PREFIX)' \
-              'PI_DEFAULT_PROMPT_PREFIXES.some((prefix) => text.startsWith(prefix))' \
-            --replace-fail \
-              '!block.text.includes(PI_DEFAULT_PROMPT_PREFIX)' \
-              '!PI_DEFAULT_PROMPT_PREFIXES.some((prefix) => block.text.includes(prefix))'
+              '  "You are a coding assistant running inside pi, a coding agent harness.",' \
+              '  "You are a coding assistant running inside pi, a coding agent harness.",
+            "You are a coding assistant running inside Pi-Bolt, a build of pi (a coding agent harness) compiled ahead of time.",'
         '';
       };
       tool = {
@@ -205,7 +181,7 @@ let
           importHook="$(printf '%b' 'import { replayFromBranch } from "./state/replay.ts";\nimport { flushCompleted, openTasksMessage } from "./state/hygiene.ts";')"
           substituteInPlace plugins/todo/index.ts \
             --replace-fail 'import { replayFromBranch } from "./state/replay.ts";' "$importHook" \
-            --replace-fail 'pi.on("agent_start", async () => {' "$startHook" \
+            --replace-fail 'pi.on("agent_start", async (_event, ctx) => {' "$startHook" \
             --replace-fail 'todoOverlay?.hideCompletedTasksFromPreviousTurn();' "$flushHook" \
             --replace-fail '@juicesharp/rpiv-i18n/loader' './i18n-loader.ts'
           printf '%s\n' 'export function registerLocalesFromDir() {}' > plugins/todo/i18n-loader.ts
@@ -260,17 +236,19 @@ let
           hash = "sha512-YS67UHCqoKAuHKWnslVQxlERpGcm+zo7fZGIrNpUy+sttzZDCNfoyB/u+FHv2ZD8g6OgZSfOzKiH5YKny7tQnQ==";
         };
         entry = "extensions/compiled.ts";
-        # The package ships three entries - provider, quota command, quota warnings -
-        # and a compiled plugin carries one, so this one loads all three.
+        # A compiled plugin carries one entry, so this one loads every entry the
+        # package manifest lists, in its order.
         patch = ''
           cat > plugins/neuralwatt/extensions/compiled.ts <<'EOF'
           import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
           import commandQuotas from "./command-quotas/index.ts";
+          import flexMode from "./flex-mode/index.ts";
           import provider from "./provider/index.ts";
           import quotaWarnings from "./quota-warnings/index.ts";
 
           export default async function neuralwatt(pi: ExtensionAPI) {
             await provider(pi);
+            await flexMode(pi);
             await commandQuotas(pi);
             await quotaWarnings(pi);
           }
