@@ -2,9 +2,8 @@
   # This aspect must be imported after `fish`: the integration installs a `\r`
   # binding for the transient prompt, which `fish_vi_key_bindings` would clobber.
   flake.modules.homeManager.starship =
-    { pkgs, lib, ... }:
+    _:
     let
-      jjStarship = lib.getExe pkgs.jj-starship;
       # Private-use glyphs are invisible in source, so glyphs are built from codepoints.
       glyph = cp: builtins.fromJSON "\"\\u${cp}\"";
       glyphs = {
@@ -26,7 +25,7 @@
           scan_timeout = 10;
           command_timeout = 200;
 
-          format = "$username$hostname$directory\${custom.jj}$line_break$character";
+          format = "$username$hostname$directory$vcs$line_break$character";
           right_format = "$nix_shell$direnv$cmd_duration$status$jobs$time";
 
           username = {
@@ -52,10 +51,11 @@
             read_only = "${glyphs.lock} ";
           };
 
-          # jj-starship covers both jj and plain git repos, so starship's own
-          # git modules stay off.
-          git_branch.disabled = true;
-          git_status.disabled = true;
+          # A colocated repo carries both .jj and .git; jj first shows it as jj.
+          vcs.order = [
+            "jj"
+            "git"
+          ];
 
           status = {
             disabled = false;
@@ -100,14 +100,6 @@
             error_symbol = "[❯](bold red)";
             vimcmd_symbol = "[❮](bold yellow)";
             vimcmd_visual_symbol = "[❮](bold yellow)";
-          };
-
-          # jj-starship reads repo state without snapshotting the working copy.
-          custom.jj = {
-            description = "jj-starship: VCS state for jj and git repos";
-            when = "${jjStarship} detect";
-            shell = [ jjStarship ];
-            format = "$output ";
           };
 
           # Default modules that cannot apply here, or that cost a filesystem scan per prompt.
