@@ -98,8 +98,8 @@ let
       };
       cache-optimizer = {
         tarball = npmTarball "pi-cache-optimizer" {
-          version = "2.10.11";
-          hash = "sha512-adLp3ZN5oG+58UwHLtjlOBihV65Oy3OuO0R5D4oAPbDzH9Nwcu0qu3jAx4p2GitJ4adC09iI6ithsOJavVRxVw==";
+          version = "2.10.12";
+          hash = "sha512-Vrt1jf+pmKDJTWtb7adOlcLeq8N1419asSOHGMM/amHJ7VJiHPvihrHwhnQyoQRf/fObf70FiOfl71TWB+je0A==";
         };
         entry = "index.ts";
       };
@@ -116,8 +116,8 @@ let
       };
       anthropic-auth = {
         tarball = npmTarball "@gotgenes/pi-anthropic-auth" {
-          version = "3.7.0";
-          hash = "sha512-NlBf1YXkMfHVhtEYozBs5EJM8RbWF7CyDh3hy06xwu7/XXVfX+lTnDPWBuWJM2wA37l9UXF/Qtimq5a0o7RqzQ==";
+          version = "3.8.0";
+          hash = "sha512-ibxhDBEF+weDAVqw6NfB4SeL0lmaXG+MGZPhlZx2lzJqvXT+7zcHSBXdur7dUA00jRQxhly9P9uceBf/HNp/Lg==";
         };
         entry = "src/index.ts";
         # Pi-Bolt's own preamble must be shaped too; detection misses it otherwise.
@@ -131,8 +131,8 @@ let
       };
       tool = {
         tarball = npmTarball "@narumitw/pi-tool" {
-          version = "0.4.8";
-          hash = "sha512-NPaeNVYYn+tX9H810luYwA/qTVvSoYClPvgroHGlrG3FqZv/ns8d9BhjJjiY85oEVX9pZd9L7u2+8Ynjc5IKvA==";
+          version = "0.4.9";
+          hash = "sha512-1zZirHGnXwfgboY9r8/Hf++BkngzVFloTDR2R1HiaXZgNuVVUkGpOdiU9CiCPbmV7tYsifEcpxCOtREdU+nJkg==";
         };
         entry = "dist/index.ts";
       };
@@ -192,8 +192,8 @@ let
       };
       permission-system = {
         tarball = npmTarball "@gotgenes/pi-permission-system" {
-          version = "46.1.1";
-          hash = "sha512-BzS7jFHKweO32FMXbXBI4OPVaK3CsiaECorxVViijIQstXtx8rHhzN2jrmxdpt7xMBi6UJhacBepDZrggjxqDQ==";
+          version = "49.0.0";
+          hash = "sha512-HRHfCGGGElvCRaP0jjOHrgverDCORsTrFI1M4buB0B54v6ELupMu6zvdZFWuPTDeXQIF5G8yPPyekMhKR4pFaw==";
         };
         entry = "src/index.ts";
         # jev imports it by name; the link needs this.
