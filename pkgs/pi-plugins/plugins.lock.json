@@ -7,17 +7,40 @@
     "": {
       "name": "pi-bolt-plugins",
       "version": "0.0.0",
-      "workspaces": ["pbplugins/*"]
+      "workspaces": [
+        "pbplugins/*"
+      ]
+    },
+    "node_modules/@aliou/neuralwatt-client": {
+      "version": "0.24.1",
+      "resolved": "https://registry.npmjs.org/@aliou/neuralwatt-client/-/neuralwatt-client-0.24.1.tgz",
+      "integrity": "sha512-C8uLoZzk825E3Iqt2H7td4Wc8Chz6U3yhqBloXV4EtEHefjoDkdXiI2fgKcLSyWrbrk/iT9MkAcT/KvssmYUKA==",
+      "license": "MIT"
     },
     "node_modules/@aliou/pi-neuralwatt": {
       "resolved": "pbplugins/neuralwatt",
       "link": true
     },
-    "node_modules/@aliou/pi-utils-settings": {
-      "version": "0.24.2",
-      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-settings/-/pi-utils-settings-0.24.2.tgz",
-      "integrity": "sha512-NycXM1Z3Ms9HKnnxniHkSuDPENIWLVXnbxFXiZJjCD7A8XsESWyg9SWHL7UHi+5ARCC7K/HfSJPEWsHHXN5RPw==",
+    "node_modules/@aliou/pi-neuralwatt-provider": {
+      "version": "0.24.1",
+      "resolved": "https://registry.npmjs.org/@aliou/pi-neuralwatt-provider/-/pi-neuralwatt-provider-0.24.1.tgz",
+      "integrity": "sha512-U+kM8QxRPtavlRMYy7KL1En/2twYyFI1KS7eYDYKtWA7eTK1OKjqdkOGtrjGdFD58MPeDaKAC3bdumovAeFITg==",
       "license": "MIT",
+      "dependencies": {
+        "@earendil-works/pi-schema": ">=1.5.0"
+      },
+      "peerDependencies": {
+        "@earendil-works/pi-ai": ">=1.5.0 <2"
+      }
+    },
+    "node_modules/@aliou/pi-utils-settings": {
+      "version": "0.24.0",
+      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-settings/-/pi-utils-settings-0.24.0.tgz",
+      "integrity": "sha512-XIrqu3YhCdfpz3O7grfsTPzSOkxA36tYbblLthvqeUBfBZhNknm+jTrwB7M8giJzlwo8FeNYCqmtRZpPqULdFA==",
+      "license": "MIT",
+      "dependencies": {
+        "@aliou/pi-utils-ui": "^0.5.0"
+      },
       "bin": {
         "pi-settings-schema": "bin/pi-settings-schema.mjs"
       },
@@ -34,18 +57,49 @@
         }
       }
     },
-    "node_modules/@aliou/pi-utils-ui": {
-      "version": "0.6.1",
-      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-ui/-/pi-utils-ui-0.6.1.tgz",
-      "integrity": "sha512-g0RHD168ZsrOGiakpogrxtX7PAsQE55Tp2aXEKQ0ev5+wfOYZcr3rgWiQzhi9B4Xbc9FeGLH2XAykNRuR5FbuA==",
+    "node_modules/@aliou/pi-utils-settings/node_modules/@aliou/pi-utils-ui": {
+      "version": "0.5.2",
+      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-ui/-/pi-utils-ui-0.5.2.tgz",
+      "integrity": "sha512-sm+xBU6bNk8iobBRw7ndGfnOwHRBWD5SgS+YzIJ+cYh5W7BXQNedYS8VKzSYoP+XrwOb/hHfS6BAfw2hweqAGg==",
       "license": "MIT",
       "peerDependencies": {
-        "@earendil-works/pi-tui": ">=1.5.0 <2"
+        "@earendil-works/pi-coding-agent": ">=0.74.0 <2",
+        "@earendil-works/pi-tui": ">=0.74.0 <2"
       },
       "peerDependenciesMeta": {
+        "@earendil-works/pi-coding-agent": {
+          "optional": true
+        },
         "@earendil-works/pi-tui": {
           "optional": true
         }
+      }
+    },
+    "node_modules/@aliou/pi-utils-ui": {
+      "version": "0.6.0",
+      "resolved": "https://registry.npmjs.org/@aliou/pi-utils-ui/-/pi-utils-ui-0.6.0.tgz",
+      "integrity": "sha512-vIntLJiiz3at40VMJqA4JOcRZMEQt6TWf2UdFI5RnHXo0QTwkDSyV95+OeJUAMKqpCxu7mQQKJOTFS8v062vKQ==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@earendil-works/pi-coding-agent": ">=0.74.0 <2",
+        "@earendil-works/pi-tui": ">=0.74.0 <2"
+      },
+      "peerDependenciesMeta": {
+        "@earendil-works/pi-coding-agent": {
+          "optional": true
+        },
+        "@earendil-works/pi-tui": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/@earendil-works/pi-schema": {
+      "version": "1.12.0",
+      "resolved": "https://registry.npmjs.org/@earendil-works/pi-schema/-/pi-schema-1.12.0.tgz",
+      "integrity": "sha512-S2EtyTUr3yatxbGNEOebOCQz7hY9UaRK7xps6Zmn00J2RYrkjejaqGWOxQRTMYOBWvn4HU0DGuT2JlPrS9IN6g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=22.19.0"
       }
     },
     "node_modules/@gotgenes/pi-permission-system": {
@@ -115,14 +169,14 @@
       "link": true
     },
     "node_modules/@narumitw/pi-tui-kit": {
-      "version": "0.75.1",
-      "resolved": "https://registry.npmjs.org/@narumitw/pi-tui-kit/-/pi-tui-kit-0.75.1.tgz",
-      "integrity": "sha512-FFf8dfPf+KrKHbcoSR3fxf4KMgAPs+eMqqnRHqrHp/uNF56Wg4MOHq3Mtzacok+aZX6Ov0qY5RJC+P4VG6p3LQ==",
+      "version": "0.80.2",
+      "resolved": "https://registry.npmjs.org/@narumitw/pi-tui-kit/-/pi-tui-kit-0.80.2.tgz",
+      "integrity": "sha512-/iafcaMnRyyLO9Yij4Q6po/2IfCk9F+aDCwC8pobZrs4Hl/yZl5HlFoyUvuwVKZ56Buk76J8YWclvH80L9ei8g==",
       "license": "MIT",
       "dependencies": {
         "diff": "^9.0.0",
         "grok-mermaid": "0.2.3",
-        "highlight.js": "11.12.0"
+        "highlight.js": "11.13.0"
       },
       "peerDependencies": {
         "@earendil-works/pi-coding-agent": "*",
@@ -441,12 +495,12 @@
       }
     },
     "node_modules/@opentelemetry/resources": {
-      "version": "2.12.1",
-      "resolved": "https://registry.npmjs.org/@opentelemetry/resources/-/resources-2.12.1.tgz",
-      "integrity": "sha512-IwrNcuLCvnJAnNLkXxx0Uw+rjBkVW6VGQrhd7PanNf0LavOzkTk9sDAjdqegM7p/VdxefNRrii6d+wBRJfz35g==",
+      "version": "2.12.2",
+      "resolved": "https://registry.npmjs.org/@opentelemetry/resources/-/resources-2.12.2.tgz",
+      "integrity": "sha512-O9KHazb57JbkBl/Nj3KHxEo2yOe6FcUW/P4s8TR3GKVA4H021IeBW8OGqFlUJk8+x1+x72cJG9+R/aRh1WzAuA==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@opentelemetry/core": "2.12.1",
+        "@opentelemetry/core": "2.12.2",
         "@opentelemetry/semantic-conventions": "^1.29.0"
       },
       "engines": {
@@ -457,9 +511,9 @@
       }
     },
     "node_modules/@opentelemetry/resources/node_modules/@opentelemetry/core": {
-      "version": "2.12.1",
-      "resolved": "https://registry.npmjs.org/@opentelemetry/core/-/core-2.12.1.tgz",
-      "integrity": "sha512-3hr6Pj0/G0oVgIGb97IVcw9BjZ6eudonKjrmQxw7JquyU/XmVbJelkmyoU0sT/OvHGkv+r1tcrwv8MbSX7aKHw==",
+      "version": "2.12.2",
+      "resolved": "https://registry.npmjs.org/@opentelemetry/core/-/core-2.12.2.tgz",
+      "integrity": "sha512-4co/p65IsiwdAQznSrZ/V3/ABPp7ymix48IHhTX4ay9fPfb6wXjf5kITJ8yWYGEfclTbEkNIrS1RKR3Bk6CxQg==",
       "license": "Apache-2.0",
       "dependencies": {
         "@opentelemetry/semantic-conventions": "^1.29.0"
@@ -506,13 +560,13 @@
       }
     },
     "node_modules/@opentelemetry/sdk-metrics": {
-      "version": "2.12.1",
-      "resolved": "https://registry.npmjs.org/@opentelemetry/sdk-metrics/-/sdk-metrics-2.12.1.tgz",
-      "integrity": "sha512-HeSblYhpds4QWliBE7ANCfoa2p3QH83uUxX4vO2qtk6BhIcqP7qDYYT36z3LOXftEBpdfbDStZxv+Cw5mqKX5g==",
+      "version": "2.12.2",
+      "resolved": "https://registry.npmjs.org/@opentelemetry/sdk-metrics/-/sdk-metrics-2.12.2.tgz",
+      "integrity": "sha512-zIf1ZanHBHvrygN/1gzvT/cXlVfSHy5KNaMG2BTJQSCDZz2rW5EsOHu/NyLgzTsa7M8weyG/63mIllWmvMxj6Q==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@opentelemetry/core": "2.12.1",
-        "@opentelemetry/resources": "2.12.1"
+        "@opentelemetry/core": "2.12.2",
+        "@opentelemetry/resources": "2.12.2"
       },
       "engines": {
         "node": "^18.19.0 || >=20.6.0"
@@ -522,9 +576,9 @@
       }
     },
     "node_modules/@opentelemetry/sdk-metrics/node_modules/@opentelemetry/core": {
-      "version": "2.12.1",
-      "resolved": "https://registry.npmjs.org/@opentelemetry/core/-/core-2.12.1.tgz",
-      "integrity": "sha512-3hr6Pj0/G0oVgIGb97IVcw9BjZ6eudonKjrmQxw7JquyU/XmVbJelkmyoU0sT/OvHGkv+r1tcrwv8MbSX7aKHw==",
+      "version": "2.12.2",
+      "resolved": "https://registry.npmjs.org/@opentelemetry/core/-/core-2.12.2.tgz",
+      "integrity": "sha512-4co/p65IsiwdAQznSrZ/V3/ABPp7ymix48IHhTX4ay9fPfb6wXjf5kITJ8yWYGEfclTbEkNIrS1RKR3Bk6CxQg==",
       "license": "Apache-2.0",
       "dependencies": {
         "@opentelemetry/semantic-conventions": "^1.29.0"
@@ -554,14 +608,14 @@
       }
     },
     "node_modules/@opentelemetry/sdk-trace-base": {
-      "version": "2.12.1",
-      "resolved": "https://registry.npmjs.org/@opentelemetry/sdk-trace-base/-/sdk-trace-base-2.12.1.tgz",
-      "integrity": "sha512-CMrcqFxTikYmYQCuHToBO4kQvWIseRk2ztzWidTd7VutIxj1rljvJZCZnFPJEGNOS7FvaSmRL21Jeuu3/wrCAQ==",
+      "version": "2.12.2",
+      "resolved": "https://registry.npmjs.org/@opentelemetry/sdk-trace-base/-/sdk-trace-base-2.12.2.tgz",
+      "integrity": "sha512-C51e2dioNJ2+7moAjMNcRZRhHfZbjKS7e4tlSI0t5XLrO9jtm3vRKCD7U+qANA5bnbBdphN4Y3O7FEuDE7/U6g==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@opentelemetry/core": "2.12.1",
-        "@opentelemetry/resources": "2.12.1",
-        "@opentelemetry/sdk-trace": "2.12.1",
+        "@opentelemetry/core": "2.12.2",
+        "@opentelemetry/resources": "2.12.2",
+        "@opentelemetry/sdk-trace": "2.12.2",
         "@opentelemetry/semantic-conventions": "^1.29.0"
       },
       "engines": {
@@ -572,9 +626,9 @@
       }
     },
     "node_modules/@opentelemetry/sdk-trace-base/node_modules/@opentelemetry/core": {
-      "version": "2.12.1",
-      "resolved": "https://registry.npmjs.org/@opentelemetry/core/-/core-2.12.1.tgz",
-      "integrity": "sha512-3hr6Pj0/G0oVgIGb97IVcw9BjZ6eudonKjrmQxw7JquyU/XmVbJelkmyoU0sT/OvHGkv+r1tcrwv8MbSX7aKHw==",
+      "version": "2.12.2",
+      "resolved": "https://registry.npmjs.org/@opentelemetry/core/-/core-2.12.2.tgz",
+      "integrity": "sha512-4co/p65IsiwdAQznSrZ/V3/ABPp7ymix48IHhTX4ay9fPfb6wXjf5kITJ8yWYGEfclTbEkNIrS1RKR3Bk6CxQg==",
       "license": "Apache-2.0",
       "dependencies": {
         "@opentelemetry/semantic-conventions": "^1.29.0"
@@ -587,13 +641,13 @@
       }
     },
     "node_modules/@opentelemetry/sdk-trace-base/node_modules/@opentelemetry/sdk-trace": {
-      "version": "2.12.1",
-      "resolved": "https://registry.npmjs.org/@opentelemetry/sdk-trace/-/sdk-trace-2.12.1.tgz",
-      "integrity": "sha512-vANdmCYnn+Ka/alBKxwICMl4Koa+aQBlRC9zAZy+Ig1Obbo3RZt2oiyv+8/gET5rrBBYrO3YniPcXfwZrN01rg==",
+      "version": "2.12.2",
+      "resolved": "https://registry.npmjs.org/@opentelemetry/sdk-trace/-/sdk-trace-2.12.2.tgz",
+      "integrity": "sha512-ed/nVbQUNWvrcH9SqlZq+KXI/T2K9R8X12oU6KlDfTZNA5JfmnrOjOO4Ak+Ls3KR/hNYrq0IG5sG0TcUgYKZ7A==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@opentelemetry/core": "2.12.1",
-        "@opentelemetry/resources": "2.12.1",
+        "@opentelemetry/core": "2.12.2",
+        "@opentelemetry/resources": "2.12.2",
         "@opentelemetry/semantic-conventions": "^1.29.0"
       },
       "engines": {
@@ -686,9 +740,9 @@
       "license": "BSD-3-Clause"
     },
     "node_modules/@types/node": {
-      "version": "26.6.11",
-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
-      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
+      "version": "26.6.12",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
       "license": "MIT",
       "dependencies": {
         "undici-types": "~8.9.0"
@@ -793,12 +847,12 @@
       }
     },
     "node_modules/highlight.js": {
-      "version": "11.12.0",
-      "resolved": "https://registry.npmjs.org/highlight.js/-/highlight.js-11.12.0.tgz",
-      "integrity": "sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==",
+      "version": "11.13.0",
+      "resolved": "https://registry.npmjs.org/highlight.js/-/highlight.js-11.13.0.tgz",
+      "integrity": "sha512-eyn4tCkC3kKevzvqd8cCxa2q32BRvWj9unB3+4X+2O1JYYuet+bOcKi5eSmnj/T4efffovvinVoYZa0qO/PgQw==",
       "license": "BSD-3-Clause",
       "engines": {
-        "node": ">=12.0.0"
+        "node": ">=20.0.0"
       }
     },
     "node_modules/is-fullwidth-code-point": {
@@ -857,9 +911,9 @@
       "link": true
     },
     "node_modules/pi-radar": {
-      "version": "0.17.0",
-      "resolved": "https://registry.npmjs.org/pi-radar/-/pi-radar-0.17.0.tgz",
-      "integrity": "sha512-UBHazZ7emLCfzcIV/D3KlI3Jp4wV7mCzB+xjDGkNWChl+5JsReF/AA/m6dDN5fHB6G82C1LeoQvo5zEOjYQY6g==",
+      "version": "0.18.0",
+      "resolved": "https://registry.npmjs.org/pi-radar/-/pi-radar-0.18.0.tgz",
+      "integrity": "sha512-be5Yi6LCMK5e1ay3u5uQfwL/NgfHQsV5sXNP7mXmlrruzEW/xHqKf5FL+u3Us0J5jb5eVT04GppXbaUliBZRJg==",
       "license": "Apache-2.0",
       "engines": {
         "node": ">=22.19.0"
@@ -984,6 +1038,21 @@
         "node": ">=10"
       }
     },
+    "node_modules/yaml": {
+      "version": "2.9.0",
+      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz",
+      "integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
+      "license": "ISC",
+      "bin": {
+        "yaml": "bin.mjs"
+      },
+      "engines": {
+        "node": ">= 14.6"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/eemeli"
+      }
+    },
     "node_modules/yargs": {
       "version": "17.7.3",
       "resolved": "https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz",
@@ -1031,15 +1100,18 @@
       "name": "pi-herdsman",
       "version": "0.18.0",
       "dependencies": {
-        "pi-radar": "0.17.0"
+        "pi-radar": "0.18.0"
       }
     },
     "pbplugins/neuralwatt": {
       "name": "@aliou/pi-neuralwatt",
-      "version": "0.22.0",
+      "version": "0.24.1",
       "dependencies": {
-        "@aliou/pi-utils-settings": "^0.24.0",
-        "@aliou/pi-utils-ui": "^0.6.0"
+        "@aliou/neuralwatt-client": "^0.24.1",
+        "@aliou/pi-neuralwatt-provider": "^0.24.1",
+        "@aliou/pi-utils-settings": "0.24.0",
+        "@aliou/pi-utils-ui": "0.6.0",
+        "@earendil-works/pi-schema": ">=1.5.0"
       }
     },
     "pbplugins/otel": {
@@ -1066,11 +1138,12 @@
     },
     "pbplugins/permission-system": {
       "name": "@gotgenes/pi-permission-system",
-      "version": "46.1.1",
+      "version": "58.1.3",
       "dependencies": {
         "jsonc-parser": "^3.3.1",
         "tree-sitter-bash": "^0.25.1",
         "web-tree-sitter": "^0.26.9",
+        "yaml": "2.9.0",
         "zod": "^4.6.7"
       }
     },
@@ -1083,9 +1156,9 @@
     },
     "pbplugins/tool": {
       "name": "@narumitw/pi-tool",
-      "version": "0.4.8",
+      "version": "0.4.13",
       "dependencies": {
-        "@narumitw/pi-tui-kit": "^0.75.0"
+        "@narumitw/pi-tui-kit": "^0.80.0"
       }
     },
     "pbplugins/tool-renderer": {

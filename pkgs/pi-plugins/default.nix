@@ -77,8 +77,8 @@ let
     plugins = {
       tool-repair = {
         tarball = npmTarball "pi-tool-repair" {
-          version = "0.3.10";
-          hash = "sha512-3lN74Sxvf0ywav0c+DYoWXeuN0m+bZqPO0olHmhwSApiIZQy0gIynWtLypGC71yIfjYxtcMRs0Rk/WPlSNQsrA==";
+          version = "0.3.13";
+          hash = "sha512-2K/5eAO6nH+IDqnhw8GfCf6PMVCl2as/ZaXbBAGxcICSAwTFWBLkWRlFkI/V9FHDtOmYlI2ilmaBkqwia0BLaA==";
         };
         entry = "tool-repair.ts";
       };
@@ -98,15 +98,15 @@ let
       };
       cache-optimizer = {
         tarball = npmTarball "pi-cache-optimizer" {
-          version = "2.10.11";
-          hash = "sha512-adLp3ZN5oG+58UwHLtjlOBihV65Oy3OuO0R5D4oAPbDzH9Nwcu0qu3jAx4p2GitJ4adC09iI6ithsOJavVRxVw==";
+          version = "2.10.14";
+          hash = "sha512-hh8rjo8Ae3KbH1MNkIY33OMw35Xh/lO2cmghIlKEuCfFYRSfwls8NKVyRR5bM5yqDDngSLoUHWUhdPf2Nvo5LQ==";
         };
         entry = "index.ts";
       };
       context-view = {
         tarball = npmTarball "pi-context-view" {
-          version = "0.9.1";
-          hash = "sha512-eShugzd0pnCHz0XQTGCAB3GrVm3OH2wVXjDKwkICX9QKuFojMFd8hfXBKGsDRoHrVaHZpATBnYBzZ3IiLj7f1A==";
+          version = "0.11.1";
+          hash = "sha512-YGqbNx/1aX9aFPEWkQ0o8Urx1ZeZjO9c+L+idDN4kpPidQV4bCADTKgsjI2Nv2lTPD6iXu2STgweZ4SilOy4Rw==";
         };
         entry = "src/index.ts";
       };
@@ -116,8 +116,8 @@ let
       };
       anthropic-auth = {
         tarball = npmTarball "@gotgenes/pi-anthropic-auth" {
-          version = "3.7.0";
-          hash = "sha512-NlBf1YXkMfHVhtEYozBs5EJM8RbWF7CyDh3hy06xwu7/XXVfX+lTnDPWBuWJM2wA37l9UXF/Qtimq5a0o7RqzQ==";
+          version = "3.9.1";
+          hash = "sha512-88nzQTicYs8d4Dzizbedyqy0mG34wKgSEWLP2sUFaSN7iW6goZkWf+/rLCFSe9tF9p3jVk1hRHHRZZy3NsoB8g==";
         };
         entry = "src/index.ts";
         # Pi-Bolt's own preamble must be shaped too; detection misses it otherwise.
@@ -131,8 +131,8 @@ let
       };
       tool = {
         tarball = npmTarball "@narumitw/pi-tool" {
-          version = "0.4.8";
-          hash = "sha512-NPaeNVYYn+tX9H810luYwA/qTVvSoYClPvgroHGlrG3FqZv/ns8d9BhjJjiY85oEVX9pZd9L7u2+8Ynjc5IKvA==";
+          version = "0.4.13";
+          hash = "sha512-qsPCpsJQ8sA/5bj/X9lISuCTRml5ldjnkRqyyIUA9gA5rc3Nbdv+uS37LAgTK5fJU1smScdpzx0NF+i7TXkXOA==";
         };
         entry = "dist/index.ts";
       };
@@ -192,8 +192,8 @@ let
       };
       permission-system = {
         tarball = npmTarball "@gotgenes/pi-permission-system" {
-          version = "46.1.1";
-          hash = "sha512-BzS7jFHKweO32FMXbXBI4OPVaK3CsiaECorxVViijIQstXtx8rHhzN2jrmxdpt7xMBi6UJhacBepDZrggjxqDQ==";
+          version = "58.1.3";
+          hash = "sha512-k0Y8IEpkluicdk4/e1EcwVgvZsns1cpg4Gzc7yVWkuO3y/sbfc4uAvr8AaCiOLk3cns87ukTOUGF3fwJF/N9QA==";
         };
         entry = "src/index.ts";
         # jev imports it by name; the link needs this.
@@ -232,8 +232,8 @@ let
       };
       neuralwatt = {
         tarball = npmTarball "@aliou/pi-neuralwatt" {
-          version = "0.22.0";
-          hash = "sha512-YS67UHCqoKAuHKWnslVQxlERpGcm+zo7fZGIrNpUy+sttzZDCNfoyB/u+FHv2ZD8g6OgZSfOzKiH5YKny7tQnQ==";
+          version = "0.24.1";
+          hash = "sha512-aRBuuWnxAQBhClNWMGfL7AYJ5FoREIWBuoFXII8ZwsS4BKRbkC9Scl3vJQnfvVF2Ue9tdg2JdQn4yHIAfJ+bFw==";
         };
         entry = "extensions/compiled.ts";
         # A compiled plugin carries one entry, so this one loads every entry the
