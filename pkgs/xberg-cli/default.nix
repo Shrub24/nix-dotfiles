@@ -11,12 +11,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xberg-cli";
-  version = "1.5.4";
+  version = "1.5.5";
   # The version has to appear in the URL for nix-update to rewrite the source
   # when it bumps the version attribute.
   src = fetchurl {
     url = "https://github.com/xberg-io/xberg/releases/download/v${finalAttrs.version}/xberg-cli-x86_64-unknown-linux-gnu.tar.gz";
-    sha256 = "sha256-hsDxPGu76ab6qSa8DgNOf5eTVlkJgonL6vEUFHx6WSE=";
+    sha256 = "sha256-jb+2bBKt0tYj+6LgKiQWA41bwjtdSCYE33PhxWs3sIk=";
   };
 
   sourceRoot = "xberg-cli-x86_64-unknown-linux-gnu";
